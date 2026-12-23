@@ -35,4 +35,6 @@ https://www.qminder.com/features/ — read 22 Dec 2026.
 
 # What I will build
 
-`printqueue.py` reads `data.csv` — 20 jobs I watched at Shree Dhanlaxmi Stationery & Xerox's counter on 22 December 2026, recording arrival, finish, pages, copies, type, what was promised, what was charged — and prints median wait by hour and job type, promised-vs-actual, the quietest hour, and the jobs earning least per minute. No app, no API, no generated rows.
+`printqueue.py` reads `data.csv` — 20 jobs to be watched at Shree Dhanlaxmi Stationery & Xerox's counter, recording arrival, finish, pages, copies, type, what was promised, what was charged — and prints median wait by hour and job type, promised-vs-actual, the quietest hour, and the jobs earning least per minute. No app, no API, no generated rows.
+
+**Status (23 Dec 2026):** the tool is written, but the 20 jobs were not collected — the Xerox / print shops near the gate were shut for Christmas before the deadline, so `data.csv` is empty. See `README.md`.
