@@ -13,6 +13,7 @@ The plan was a 20-job, hand-collected look at what actually happens at a college
 
 Done:
 - `research.md` — the problem, the person I planned to work with, two existing solutions that do not fit, and two sources I read.
+- Secondary desk research (clearly not fieldwork): [desk_research.md](desk_research.md).
 - `printqueue.py` — the tool: reads a jobs CSV and reports wait by hour and job type, promised-vs-actual, slow jobs, low earnings per minute, quietest hour, and a wait/price estimate for a new job.
 - `add_job.py` — a small helper to type one job into `data.csv` at the counter.
 - `observation_sheet.md` — the sheet and the data schema I was going to fill at the counter.

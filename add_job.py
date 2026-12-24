@@ -36,7 +36,7 @@ def main(argv: list[str] | None = None) -> int:
     path: Path = args.csv
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.exists() or path.stat().st_size == 0:
-        path.write_text(HEADER, encoding="utf-8", newline="")
+        path.write_text(HEADER, encoding="utf-8")
 
     print(f"Typing jobs into {path.name}. Ctrl+C to stop after the current one.")
     saved = 0
@@ -60,7 +60,15 @@ def main(argv: list[str] | None = None) -> int:
         except ValueError as exc:
             print(f"  NOT saved: {exc}. Type this job again.")
             continue
+        with open(path, "rb") as handle:
+            handle.seek(0, 2)
+            needs_newline = handle.tell() > 0
+            if needs_newline:
+                handle.seek(-1, 2)
+                needs_newline = handle.read(1) not in (b"\n", b"\r")
         with open(path, "a", newline="", encoding="utf-8") as handle:
+            if needs_newline:
+                handle.write("\n")
             csv.DictWriter(handle, fieldnames=FIELDS).writerow({k: raw[k] for k in FIELDS})
         saved += 1
         rate = f"{row['rate']:.1f}" if row["rate"] is not None else "-"
